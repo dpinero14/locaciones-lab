@@ -11,7 +11,7 @@
  },
  "zonas": {
   "aguada_del_chanar": {
-   "nombre": "Aguada del Chañar (PAE)",
+   "nombre": "Lindero Atravesado (PAE)",
    "anios": {
     "2019": {
      "pozos": 2,
@@ -157,7 +157,7 @@
      "arena_kt": 219.5,
      "agua_hm3": 1.86,
      "camiones_arena": 7839,
-     "locaciones_vistas": 5
+     "locaciones_vistas": 6
     },
     "2025": {
      "pozos": 20,
@@ -186,7 +186,7 @@
     "locaciones_sin_pozo": 10,
     "locaciones_esperadas": 6.2,
     "pozos_esperados": 26.3,
-    "locaciones_sin_pozo_viejas": 4,
+    "locaciones_sin_pozo_viejas": 5,
     "locaciones_ultimos_12_meses": 9,
     "piso": {
      "pozos": 26,
@@ -369,7 +369,7 @@
      "arena_kt": 123.8,
      "agua_hm3": 0.96,
      "camiones_arena": 4420,
-     "locaciones_vistas": 7
+     "locaciones_vistas": 8
     }
    },
    "por_pozo": {
@@ -379,26 +379,26 @@
     "n": 24
    },
    "proy2027": {
-    "locaciones_sin_pozo": 5,
-    "locaciones_esperadas": 3.1,
-    "pozos_esperados": 13.1,
+    "locaciones_sin_pozo": 6,
+    "locaciones_esperadas": 3.8,
+    "pozos_esperados": 16.0,
     "locaciones_sin_pozo_viejas": 5,
-    "locaciones_ultimos_12_meses": 7,
+    "locaciones_ultimos_12_meses": 8,
     "piso": {
-     "pozos": 13,
-     "etapas": 657,
-     "arena_kt": 137.8,
-     "agua_hm3": 1.02,
-     "camiones_arena": 4920,
-     "equipos_fractura": 0.2
+     "pozos": 16,
+     "etapas": 802,
+     "arena_kt": 168.2,
+     "agua_hm3": 1.24,
+     "camiones_arena": 6006,
+     "equipos_fractura": 0.3
     },
     "ritmo": {
-     "pozos": 22,
-     "etapas": 1095,
-     "arena_kt": 229.6,
-     "agua_hm3": 1.69,
-     "camiones_arena": 8199,
-     "equipos_fractura": 0.4
+     "pozos": 26,
+     "etapas": 1303,
+     "arena_kt": 273.1,
+     "agua_hm3": 2.01,
+     "camiones_arena": 9754,
+     "equipos_fractura": 0.5
     }
    }
   },
@@ -467,7 +467,7 @@
      "arena_kt": 0.0,
      "agua_hm3": 0.0,
      "camiones_arena": 0,
-     "locaciones_vistas": 2
+     "locaciones_vistas": 3
     }
    },
    "por_pozo": {
@@ -477,26 +477,26 @@
     "n": 28
    },
    "proy2027": {
-    "locaciones_sin_pozo": 5,
-    "locaciones_esperadas": 2.5,
-    "pozos_esperados": 10.7,
+    "locaciones_sin_pozo": 6,
+    "locaciones_esperadas": 3.2,
+    "pozos_esperados": 13.6,
     "locaciones_sin_pozo_viejas": 2,
-    "locaciones_ultimos_12_meses": 4,
+    "locaciones_ultimos_12_meses": 5,
     "piso": {
-     "pozos": 7,
-     "etapas": 369,
-     "arena_kt": 76.5,
-     "agua_hm3": 0.59,
-     "camiones_arena": 2733,
-     "equipos_fractura": 0.1
+     "pozos": 10,
+     "etapas": 516,
+     "arena_kt": 106.9,
+     "agua_hm3": 0.83,
+     "camiones_arena": 3817,
+     "equipos_fractura": 0.2
     },
     "ritmo": {
-     "pozos": 12,
-     "etapas": 619,
-     "arena_kt": 128.4,
-     "agua_hm3": 0.99,
-     "camiones_arena": 4586,
-     "equipos_fractura": 0.2
+     "pozos": 17,
+     "etapas": 828,
+     "arena_kt": 171.7,
+     "agua_hm3": 1.33,
+     "camiones_arena": 6133,
+     "equipos_fractura": 0.3
     }
    }
   },
@@ -565,7 +565,7 @@
      "arena_kt": 117.9,
      "agua_hm3": 0.75,
      "camiones_arena": 4211,
-     "locaciones_vistas": 6
+     "locaciones_vistas": 8
     }
    },
    "por_pozo": {
@@ -575,26 +575,26 @@
     "n": 45
    },
    "proy2027": {
-    "locaciones_sin_pozo": 5,
-    "locaciones_esperadas": 3.4,
-    "pozos_esperados": 14.2,
+    "locaciones_sin_pozo": 7,
+    "locaciones_esperadas": 4.7,
+    "pozos_esperados": 20.0,
     "locaciones_sin_pozo_viejas": 5,
-    "locaciones_ultimos_12_meses": 7,
+    "locaciones_ultimos_12_meses": 9,
     "piso": {
-     "pozos": 12,
-     "etapas": 589,
-     "arena_kt": 136.1,
-     "agua_hm3": 0.92,
-     "camiones_arena": 4861,
-     "equipos_fractura": 0.2
+     "pozos": 18,
+     "etapas": 882,
+     "arena_kt": 203.7,
+     "agua_hm3": 1.38,
+     "camiones_arena": 7275,
+     "equipos_fractura": 0.3
     },
     "ritmo": {
-     "pozos": 21,
-     "etapas": 1027,
-     "arena_kt": 237.2,
-     "agua_hm3": 1.61,
-     "camiones_arena": 8472,
-     "equipos_fractura": 0.4
+     "pozos": 29,
+     "etapas": 1445,
+     "arena_kt": 333.7,
+     "agua_hm3": 2.26,
+     "camiones_arena": 11918,
+     "equipos_fractura": 0.5
     }
    }
   },
@@ -655,7 +655,7 @@
      "arena_kt": 270.9,
      "agua_hm3": 1.81,
      "camiones_arena": 9673,
-     "locaciones_vistas": 6
+     "locaciones_vistas": 7
     },
     "2026": {
      "pozos": 32,
@@ -673,25 +673,25 @@
     "n": 50
    },
    "proy2027": {
-    "locaciones_sin_pozo": 14,
-    "locaciones_esperadas": 6.7,
-    "pozos_esperados": 28.5,
+    "locaciones_sin_pozo": 15,
+    "locaciones_esperadas": 7.0,
+    "pozos_esperados": 29.7,
     "locaciones_sin_pozo_viejas": 11,
     "locaciones_ultimos_12_meses": 10,
     "piso": {
-     "pozos": 20,
-     "etapas": 1132,
-     "arena_kt": 250.2,
-     "agua_hm3": 1.7,
-     "camiones_arena": 8936,
-     "equipos_fractura": 0.4
+     "pozos": 23,
+     "etapas": 1319,
+     "arena_kt": 291.6,
+     "agua_hm3": 1.99,
+     "camiones_arena": 10413,
+     "equipos_fractura": 0.5
     },
     "ritmo": {
-     "pozos": 32,
-     "etapas": 1858,
-     "arena_kt": 410.6,
-     "agua_hm3": 2.8,
-     "camiones_arena": 14665,
+     "pozos": 35,
+     "etapas": 2045,
+     "arena_kt": 452.0,
+     "agua_hm3": 3.08,
+     "camiones_arena": 16142,
      "equipos_fractura": 0.7
     }
    }
@@ -870,24 +870,24 @@
    },
    "proy2027": {
     "locaciones_sin_pozo": 8,
-    "locaciones_esperadas": 5.5,
-    "pozos_esperados": 23.1,
+    "locaciones_esperadas": 5.4,
+    "pozos_esperados": 23.0,
     "locaciones_sin_pozo_viejas": 3,
     "locaciones_ultimos_12_meses": 10,
     "piso": {
      "pozos": 23,
-     "etapas": 1108,
-     "arena_kt": 267.1,
+     "etapas": 1105,
+     "arena_kt": 266.5,
      "agua_hm3": 1.7,
-     "camiones_arena": 9539,
+     "camiones_arena": 9518,
      "equipos_fractura": 0.4
     },
     "ritmo": {
      "pozos": 36,
-     "etapas": 1708,
-     "arena_kt": 411.9,
-     "agua_hm3": 2.63,
-     "camiones_arena": 14712,
+     "etapas": 1706,
+     "arena_kt": 411.4,
+     "agua_hm3": 2.62,
+     "camiones_arena": 14691,
      "equipos_fractura": 0.6
     }
    }
@@ -957,7 +957,7 @@
      "arena_kt": 396.1,
      "agua_hm3": 2.49,
      "camiones_arena": 14145,
-     "locaciones_vistas": 8
+     "locaciones_vistas": 9
     }
    },
    "por_pozo": {
@@ -971,7 +971,7 @@
     "locaciones_esperadas": 5.4,
     "pozos_esperados": 22.7,
     "locaciones_sin_pozo_viejas": 11,
-    "locaciones_ultimos_12_meses": 12,
+    "locaciones_ultimos_12_meses": 13,
     "piso": {
      "pozos": 23,
      "etapas": 1158,
@@ -981,11 +981,11 @@
      "equipos_fractura": 0.4
     },
     "ritmo": {
-     "pozos": 38,
-     "etapas": 1924,
-     "arena_kt": 448.0,
-     "agua_hm3": 2.95,
-     "camiones_arena": 16000,
+     "pozos": 39,
+     "etapas": 1988,
+     "arena_kt": 462.9,
+     "agua_hm3": 3.05,
+     "camiones_arena": 16531,
      "equipos_fractura": 0.7
     }
    }
@@ -1072,18 +1072,18 @@
     "locaciones_ultimos_12_meses": 5,
     "piso": {
      "pozos": 12,
-     "etapas": 592,
-     "arena_kt": 135.1,
-     "agua_hm3": 0.83,
-     "camiones_arena": 4827,
+     "etapas": 590,
+     "arena_kt": 134.9,
+     "agua_hm3": 0.82,
+     "camiones_arena": 4816,
      "equipos_fractura": 0.2
     },
     "ritmo": {
      "pozos": 18,
-     "etapas": 911,
-     "arena_kt": 208.1,
+     "etapas": 909,
+     "arena_kt": 207.8,
      "agua_hm3": 1.27,
-     "camiones_arena": 7430,
+     "camiones_arena": 7420,
      "equipos_fractura": 0.3
     }
    }
@@ -1165,23 +1165,23 @@
    "proy2027": {
     "locaciones_sin_pozo": 7,
     "locaciones_esperadas": 3.5,
-    "pozos_esperados": 14.8,
+    "pozos_esperados": 14.7,
     "locaciones_sin_pozo_viejas": 2,
     "locaciones_ultimos_12_meses": 6,
     "piso": {
      "pozos": 14,
-     "etapas": 588,
-     "arena_kt": 130.9,
+     "etapas": 586,
+     "arena_kt": 130.4,
      "agua_hm3": 0.84,
-     "camiones_arena": 4675,
+     "camiones_arena": 4658,
      "equipos_fractura": 0.2
     },
     "ritmo": {
      "pozos": 21,
-     "etapas": 911,
-     "arena_kt": 202.7,
+     "etapas": 909,
+     "arena_kt": 202.3,
      "agua_hm3": 1.3,
-     "camiones_arena": 7241,
+     "camiones_arena": 7224,
      "equipos_fractura": 0.3
     }
    }
@@ -1263,23 +1263,23 @@
    "proy2027": {
     "locaciones_sin_pozo": 5,
     "locaciones_esperadas": 3.5,
-    "pozos_esperados": 14.8,
+    "pozos_esperados": 14.6,
     "locaciones_sin_pozo_viejas": 4,
     "locaciones_ultimos_12_meses": 5,
     "piso": {
      "pozos": 15,
-     "etapas": 739,
-     "arena_kt": 171.4,
-     "agua_hm3": 1.41,
-     "camiones_arena": 6121,
+     "etapas": 732,
+     "arena_kt": 169.6,
+     "agua_hm3": 1.4,
+     "camiones_arena": 6059,
      "equipos_fractura": 0.3
     },
     "ritmo": {
      "pozos": 21,
-     "etapas": 1052,
-     "arena_kt": 243.9,
-     "agua_hm3": 2.01,
-     "camiones_arena": 8712,
+     "etapas": 1045,
+     "arena_kt": 242.2,
+     "agua_hm3": 1.99,
+     "camiones_arena": 8649,
      "equipos_fractura": 0.4
     }
    }
@@ -1360,24 +1360,24 @@
    },
    "proy2027": {
     "locaciones_sin_pozo": 16,
-    "locaciones_esperadas": 9.6,
-    "pozos_esperados": 40.5,
+    "locaciones_esperadas": 9.5,
+    "pozos_esperados": 40.4,
     "locaciones_sin_pozo_viejas": 8,
     "locaciones_ultimos_12_meses": 14,
     "piso": {
-     "pozos": 38,
-     "etapas": 1774,
-     "arena_kt": 392.2,
-     "agua_hm3": 2.36,
-     "camiones_arena": 14008,
+     "pozos": 36,
+     "etapas": 1694,
+     "arena_kt": 374.4,
+     "agua_hm3": 2.26,
+     "camiones_arena": 13371,
      "equipos_fractura": 0.6
     },
     "ritmo": {
-     "pozos": 55,
-     "etapas": 2598,
-     "arena_kt": 574.2,
-     "agua_hm3": 3.46,
-     "camiones_arena": 20508,
+     "pozos": 54,
+     "etapas": 2517,
+     "arena_kt": 556.4,
+     "agua_hm3": 3.35,
+     "camiones_arena": 19871,
      "equipos_fractura": 0.9
     }
    }
@@ -1447,7 +1447,7 @@
      "arena_kt": 0.0,
      "agua_hm3": 0.0,
      "camiones_arena": 0,
-     "locaciones_vistas": 0
+     "locaciones_vistas": 1
     }
    },
    "por_pozo": {
@@ -1461,7 +1461,7 @@
     "locaciones_esperadas": 0.7,
     "pozos_esperados": 2.9,
     "locaciones_sin_pozo_viejas": 7,
-    "locaciones_ultimos_12_meses": 0,
+    "locaciones_ultimos_12_meses": 1,
     "piso": {
      "pozos": 3,
      "etapas": 146,
@@ -1471,11 +1471,11 @@
      "equipos_fractura": 0.1
     },
     "ritmo": {
-     "pozos": 3,
-     "etapas": 146,
-     "arena_kt": 34.0,
-     "agua_hm3": 0.22,
-     "camiones_arena": 1214,
+     "pozos": 4,
+     "etapas": 208,
+     "arena_kt": 48.6,
+     "agua_hm3": 0.32,
+     "camiones_arena": 1734,
      "equipos_fractura": 0.1
     }
    }
@@ -1529,7 +1529,7 @@
      "arena_kt": 3341.8,
      "agua_hm3": 21.25,
      "camiones_arena": 119351,
-     "locaciones_vistas": 97
+     "locaciones_vistas": 98
     },
     "2025": {
      "pozos": 360,
@@ -1537,7 +1537,7 @@
      "arena_kt": 4251.5,
      "agua_hm3": 28.05,
      "camiones_arena": 151839,
-     "locaciones_vistas": 73
+     "locaciones_vistas": 74
     },
     "2026": {
      "pozos": 188,
@@ -1545,7 +1545,7 @@
      "arena_kt": 2224.3,
      "agua_hm3": 14.78,
      "camiones_arena": 79437,
-     "locaciones_vistas": 77
+     "locaciones_vistas": 83
     }
    },
    "por_pozo": {
@@ -1555,26 +1555,26 @@
     "n": 548
    },
    "proy2027": {
-    "locaciones_sin_pozo": 103,
-    "locaciones_esperadas": 59.1,
-    "pozos_esperados": 250.0,
-    "locaciones_sin_pozo_viejas": 67,
-    "locaciones_ultimos_12_meses": 97,
+    "locaciones_sin_pozo": 108,
+    "locaciones_esperadas": 62.1,
+    "pozos_esperados": 262.6,
+    "locaciones_sin_pozo_viejas": 68,
+    "locaciones_ultimos_12_meses": 103,
     "piso": {
-     "pozos": 229,
-     "etapas": 11431,
-     "arena_kt": 2670.3,
-     "agua_hm3": 17.62,
-     "camiones_arena": 95367,
-     "equipos_fractura": 4.1
+     "pozos": 242,
+     "etapas": 12077,
+     "arena_kt": 2821.2,
+     "agua_hm3": 18.62,
+     "camiones_arena": 100757,
+     "equipos_fractura": 4.4
     },
     "ritmo": {
-     "pozos": 350,
-     "etapas": 17500,
-     "arena_kt": 4088.0,
-     "agua_hm3": 26.98,
-     "camiones_arena": 146002,
-     "equipos_fractura": 6.3
+     "pozos": 370,
+     "etapas": 18522,
+     "arena_kt": 4326.6,
+     "agua_hm3": 28.55,
+     "camiones_arena": 154523,
+     "equipos_fractura": 6.7
     }
    }
   }

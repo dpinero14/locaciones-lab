@@ -10,92 +10,92 @@
   ]
  ],
  "img": "img/calor.png",
- "mes": "2026-09",
+ "mes": "2026-10",
  "colores": {
   "produccion": "#0b6b7a",
   "exploracion": "#7b2cbf"
  },
  "n": {
-  "productores": 3561,
-  "boed": 1148777,
-  "exploracion": 110,
-  "exploracion_clasif": 75,
+  "productores": 3576,
+  "boed": 1115505,
+  "exploracion": 124,
+  "exploracion_clasif": 74,
   "en_estudio": 11,
-  "nuevos_sin_producir": 26
+  "nuevos_sin_producir": 41
  },
  "zonas": {
   "loma_campana_oeste": {
-   "boed": 74505,
-   "productores": 219,
+   "boed": 74084,
+   "productores": 218,
    "exploracion": 2
   },
   "norte_lac_bdp_bandurria": {
-   "boed": 149191,
-   "productores": 404,
-   "exploracion": 5
+   "boed": 146315,
+   "productores": 407,
+   "exploracion": 7
   },
   "loma_campana_este": {
-   "boed": 91294,
-   "productores": 431,
-   "exploracion": 6
+   "boed": 93599,
+   "productores": 438,
+   "exploracion": 8
   },
   "fortin_de_piedra": {
-   "boed": 101398,
-   "productores": 167,
+   "boed": 89062,
+   "productores": 164,
    "exploracion": 2
   },
   "norte_este": {
-   "boed": 54703,
-   "productores": 175,
-   "exploracion": 5
+   "boed": 58312,
+   "productores": 174,
+   "exploracion": 2
   },
   "norte_norte": {
-   "boed": 57832,
+   "boed": 56249,
    "productores": 161,
    "exploracion": 9
   },
   "norte_noreste": {
-   "boed": 15981,
+   "boed": 13642,
    "productores": 46,
-   "exploracion": 6
+   "exploracion": 16
   },
   "aguada_pichana_oeste": {
-   "boed": 90425,
-   "productores": 118,
-   "exploracion": 2
+   "boed": 71097,
+   "productores": 115,
+   "exploracion": 5
   },
   "aguada_pichana_este": {
-   "boed": 83428,
+   "boed": 89585,
    "productores": 333,
    "exploracion": 2
   },
   "sierras_blancas": {
-   "boed": 56566,
-   "productores": 169,
+   "boed": 58048,
+   "productores": 176,
    "exploracion": 8
   },
   "loma_la_lata_sur": {
-   "boed": 57702,
-   "productores": 72,
+   "boed": 66029,
+   "productores": 73,
    "exploracion": 3
   },
   "aguada_del_chanar": {
-   "boed": 13704,
+   "boed": 12108,
    "productores": 52,
    "exploracion": 5
   },
   "rincon_del_mangrullo": {
-   "boed": 82015,
-   "productores": 155,
+   "boed": 77230,
+   "productores": 148,
    "exploracion": 2
   },
   "ypf_sur_este": {
-   "boed": 29129,
+   "boed": 26335,
    "productores": 187,
    "exploracion": 0
   },
   "aguada_pichana_norte": {
-   "boed": 34278,
+   "boed": 24479,
    "productores": 38,
    "exploracion": 0
   }

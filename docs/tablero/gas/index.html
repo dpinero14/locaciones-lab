@@ -398,9 +398,9 @@ function mapaObra(){
   OM.on("mousemove",cerca);OM.on("click",cerca);OM.on("mouseout",()=>{tip.style.display="none"});OM.on("movestart",()=>{tip.style.display="none"});
 }
 function grafObra(){
-  const el=$("ob_graf"),W=Math.max(280,el.clientWidth),Ht=214,m={l:34,r:16,t:18,b:24},P=O.periodos.filter(p=>p.hasta),inf=O.informado;
-  const t=iso=>Date.parse(iso+"T00:00:00Z"),t0=t(P[0].id.slice(0,7)+"-01"),t1=Math.max(t(P[P.length-1].hasta),t(inf.fecha))+8*864e5;
-  const vmax=Math.max(...P.map(p=>p.km),inf.pista_km)*1.1,ps=paso(vmax),tope=Math.ceil(vmax/ps-1e-9)*ps;
+  const el=$("ob_graf"),W=Math.max(280,el.clientWidth),Ht=214,m={l:34,r:16,t:18,b:24},P=O.periodos.filter(p=>p.hasta),I=O.informado;
+  const t=iso=>Date.parse(iso+"T00:00:00Z"),t0=t(P[0].id.slice(0,7)+"-01"),t1=Math.max(t(P[P.length-1].hasta),...I.map(i=>t(i.fecha)))+8*864e5;
+  const vmax=Math.max(...P.map(p=>p.km),...I.map(i=>i.pista_km))*1.1,ps=paso(vmax),tope=Math.ceil(vmax/ps-1e-9)*ps;
   const x=v=>m.l+(v-t0)/(t1-t0)*(W-m.l-m.r),y=v=>m.t+(1-v/tope)*(Ht-m.t-m.b);
   let s=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Kilómetros de pista abierta por quincena">`;
   for(let v=0;v<=tope+1e-9;v+=ps)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"#d6cdb9":"#8a8f94"}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v)}</text>`;
@@ -408,24 +408,28 @@ function grafObra(){
   s+=`<path d="M${P.map(p=>`${x(t(p.hasta)).toFixed(1)},${y(p.km).toFixed(1)}`).join("L")}" fill="none" stroke="#0b6b7a" stroke-width="2" stroke-linejoin="round"/>`;
   const sel=O.periodos[oK];
   P.forEach(p=>{const on=p===sel;s+=`<circle cx="${x(t(p.hasta))}" cy="${y(p.km)}" r="${on?6.5:4.5}" fill="${p.completa?"#0b6b7a":"#f9f6ee"}" stroke="${on?"#17212b":"#0b6b7a"}" stroke-width="2"/>`});
-  const xi=x(t(inf.fecha)),yi=y(inf.pista_km);
-  if(sel.hasta){const xs=x(t(sel.hasta)),ys=y(sel.km),junto=Math.abs(xs-xi)<46&&Math.abs(ys-yi)<40;   // al lado del rombo, la cifra va abajo
-    s+=junto?`<text class="et" x="${xs+10}" y="${ys+17}">${nf(Math.floor(sel.km+1e-6))}</text>`:`<text class="et" x="${xs-9}" y="${ys-9}" text-anchor="end">${nf(Math.floor(sel.km+1e-6))}</text>`}
-  s+=`<path d="M${xi},${yi-7}l7,7l-7,7l-7,-7Z" fill="#d02e7f" stroke="#f9f6ee" stroke-width="2"/><text class="et" x="${xi-11}" y="${yi-7}" text-anchor="end">Informado: ${nf(inf.pista_km)}</text>`;
+  const R=I.map(i=>({i,x:x(t(i.fecha)),y:y(i.pista_km)}));             // un rombo por cada vez que informó la obra
+  if(sel.hasta){const xs=x(t(sel.hasta)),ys=y(sel.km),junto=R.some(r=>Math.abs(xs-r.x)<46&&Math.abs(ys-r.y)<40);   // al lado de un rombo, la cifra va abajo
+    s+=junto?`<text class="et" x="${xs+4}" y="${ys+25}" text-anchor="middle">${nf(Math.floor(sel.km+1e-6))}</text>`:`<text class="et" x="${xs-9}" y="${ys-9}" text-anchor="end">${nf(Math.floor(sel.km+1e-6))}</text>`}
+  R.forEach(r=>{s+=`<path d="M${r.x},${r.y-7}l7,7l-7,7l-7,-7Z" fill="#d02e7f" stroke="#f9f6ee" stroke-width="2"/><text class="et" x="${r.x-11}" y="${r.y-7}" text-anchor="end">Informado: ${nf(r.i.pista_km)}</text>`});
   P.forEach(p=>{s+=`<circle class="h" data-i="${O.periodos.indexOf(p)}" cx="${x(t(p.hasta))}" cy="${y(p.km)}" r="13" fill="transparent" style="cursor:pointer"/>`});
-  s+=`<circle class="h" data-i="inf" cx="${xi}" cy="${yi}" r="11" fill="transparent"/></svg><div class="tip"></div>`;
+  R.forEach((r,k)=>{s+=`<circle class="h" data-i="inf${k}" cx="${r.x}" cy="${r.y}" r="11" fill="transparent"/>`});
+  s+=`</svg><div class="tip"></div>`;
   el.innerHTML=s;
   const svg=el.querySelector("svg"),tip=el.querySelector(".tip");
-  // el rombo de lo informado cae casi encima del punto medido más cercano: los dos muestran el mismo cartel, con las dos cifras
-  const pegado=P.find(p=>Math.hypot(x(t(p.hasta))-xi,y(p.km)-yi)<18);
+  // un rombo puede caer casi encima del punto medido más cercano: los dos muestran el mismo cartel, con las dos cifras
+  const pegado=r=>{let b=null,d=18;P.forEach(p=>{const e=Math.hypot(x(t(p.hasta))-r.x,y(p.km)-r.y);if(e<d){d=e;b=p}});return b};   // el más cercano
   const hMed=p=>`<div class="t">${quincena(p.id)}</div><b>${nf(Math.floor(p.km+1e-6))} km de pista abierta</b><div class="f"><span>Imágenes</span><span>${p.desde===p.hasta?diaCorto(p.hasta):diaCorto(p.desde)+" al "+diaCorto(p.hasta)}</span></div><div class="f"><span>Traza con imagen</span><span>${nf(Math.min(p.con_dato_km,O.traza_km)/O.traza_km*100,0)} %</span></div>`;
-  const hInf=`<div class="t">Informado por la obra</div><b>${nf(inf.pista_km)} km de pista</b><div class="f"><span>Al</span><span>${diaMes(inf.fecha)}</span></div>`;
+  const hInf=i=>`<div class="t">Informado por la obra</div><b>${i.porcentaje?`${nf(i.porcentaje)} % de la pista`:`${nf(i.pista_km)} km de pista`}</b>`
+    +(i.porcentaje?`<div class="f"><span>En km</span><span>Unos ${nf(i.pista_km)} de ${nf(O.largo_oficial_km)}</span></div>`:"")+`<div class="f"><span>Al</span><span>${diaMes(i.fecha)}</span></div>`;
+  const sep=`<div style="height:8px"></div>`;
   el.querySelectorAll("circle.h").forEach(c=>{
-    const i=c.dataset.i,p=i==="inf"?null:O.periodos[+i],junto=pegado&&(p===pegado||!p);
-    const html=junto?hMed(pegado)+`<div style="height:8px"></div>`+hInf:p?hMed(p):hInf;
+    const d=c.dataset.i,r=d.startsWith("inf")?R[+d.slice(3)]:null,p=r?null:O.periodos[+d];
+    const par=r?pegado(r):null,rp=p?R.find(q=>pegado(q)===p):null;
+    const html=r?(par?hMed(par)+sep+hInf(r.i):hInf(r.i)):(rp?hMed(p)+sep+hInf(rp.i):hMed(p));
     const ver=()=>tipEn(el,svg,W,Ht,+c.getAttribute("cx"),+c.getAttribute("cy")-8,html);
     c.addEventListener("pointermove",ver);c.addEventListener("pointerleave",()=>{tip.style.display="none"});
-    const elige=p||(junto?pegado:null);
+    const elige=p||par;
     if(elige)c.addEventListener("click",()=>{pararObra();ponerQuincena(O.periodos.indexOf(elige))});else c.addEventListener("pointerdown",ver)});
 }
 function ponerQuincena(k){
@@ -446,12 +450,12 @@ function reproducirObra(){
 function dibObra(){
   if(!O)return;
   if(OM){OM.invalidateSize();grafObra();return}
-  const P=O.periodos,ult=P[P.length-1],inf=O.informado,cerca=[...P].reverse().find(p=>p.hasta&&p.hasta<=inf.fecha),f=O.ficha;
+  const P=O.periodos,ult=P[P.length-1],inf=O.informado[O.informado.length-1],cerca=[...P].reverse().find(p=>p.hasta&&p.hasta<=inf.fecha),f=O.ficha;
   $("ob_rango").max=P.length-1;$("ob_rango").oninput=e=>{pararObra();ponerQuincena(+e.target.value)};
   $("ob_play").innerHTML=PLAY;$("ob_play").onclick=reproducirObra;
   $("ob_marcas").innerHTML=P.map(p=>`<span>${p.id.endsWith("a")?cap(MES[+p.id.slice(5,7)-1].slice(0,3)):"·"}</span>`).join("");
   $("ob_kpis").innerHTML=[
-    [nf(inf.pista_km),`Km de pista informó la obra al ${diaMes(inf.fecha)}`,"v"],
+    [nf(inf.pista_km),inf.porcentaje?`Km de pista según la obra al ${diaMes(inf.fecha)} (informó el ${nf(inf.porcentaje)} % de ${nf(O.largo_oficial_km)} km)`:`Km de pista informó la obra al ${diaMes(inf.fecha)}`,"v"],
     [nf(Math.floor(cerca.km+1e-6)),`Km midió el satélite, con ${rangoImg(cerca).toLowerCase()}`,""],
     [nf(O.largo_oficial_km-Math.floor(ult.km+1e-6)),"Km faltan abrir, casi todos en las dos puntas de la traza",""],
     [`${nf(Math.floor(O.frente.desde_km))} al ${nf(Math.floor(O.frente.hasta_km))}`,"Kilómetros de la traza entre los que ya hay pista","v"]].map(k=>`<div class="kpi ${k[2]}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");

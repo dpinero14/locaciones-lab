@@ -5,43 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Alcanza el gas?</title>
 <meta name="description" content="El gas de la Argentina en invierno: cuánto vino de afuera, por dónde pasa y qué caños están llenos el día más frío.">
-<meta name="theme-color" content="#0c1116">
+<meta name="theme-color" content="#0f171e">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://server.arcgisonline.com https://unpkg.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <style>
-:root{--bg:#ece6d8;--panel:#f9f6ee;--ink:#17212b;--muted:#5d6974;--rule:#d6cdb9;--acento:#0b6b7a;--acento2:#7b2cbf;--rosa:#d02e7f;--agua:#19d3ff;--proy:#9d7bff;--bar:50px}
+/* Sur Analytics · camino A «Instrumento» (vaca-muerta-mapa/marca/instrumento.css). Letras IBM Plex (OFL) */
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:400;font-style:normal;font-display:swap;src:url(../fuentes/ibm-plex-sans-condensed-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:500;font-style:normal;font-display:swap;src:url(../fuentes/ibm-plex-sans-condensed-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(../fuentes/ibm-plex-sans-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:url(../fuentes/ibm-plex-mono-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-style:normal;font-display:swap;src:url(../fuentes/ibm-plex-mono-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;font-style:normal;font-display:swap;src:url(../fuentes/ibm-plex-mono-600.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0f171e;--panel:#131e27;--panel-2:#17232d;--ink:#e3eaef;--ink-2:#b8c6d1;--muted:#8b9dab;--rule:#24323d;--rule-2:#2f414e;--acento:#6fd3c6;--acento-fondo:rgba(111,211,198,.12);--acento2:#b388ff;--rosa:#ff3d9a;--agua:#19d3ff;--negro:#0b1218;--sube:#36d399;--baja:#ff7aa2;--f-ui:"IBM Plex Sans Condensed","Segoe UI",system-ui,sans-serif;--f-mono:"IBM Plex Mono",Consolas,monospace;--radio:2px;--proy:#9d7bff;--bar:50px}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;font-size:14px;display:flex;flex-direction:column}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px;display:flex;flex-direction:column}
 button{font-family:inherit;cursor:pointer}a{color:var(--acento)}
-#barra{flex:none;height:var(--bar);display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--ink);color:#f9f6ee;min-width:0;z-index:1700}
+#barra{flex:none;height:var(--bar);display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--negro);color:var(--ink);min-width:0;z-index:1700}
 #barra h1{font-size:16px;margin:0;white-space:nowrap;font-weight:600}
 #barra .vistas{display:flex;gap:2px;margin-left:10px}
-#barra .vistas button{background:transparent;color:#c9d1d7;border:0;border-radius:6px;padding:7px 15px;font-weight:500;font-size:14px}
-#barra .vistas button:hover{color:#fff;background:rgba(255,255,255,.08)}#barra .vistas button.on{background:#f9f6ee;color:#17212b;font-weight:600}
+#barra .vistas button{background:transparent;color:#c9d1d7;border:0;border-radius:var(--radio);padding:7px 15px;font-weight:500;font-size:14px}
+#barra .vistas button:hover{color:#fff;background:rgba(255,255,255,.08)}#barra .vistas button.on{background:var(--ink);color:var(--negro);font-weight:600}
 #barra .bl{display:flex;align-items:center;gap:16px;margin-left:auto;white-space:nowrap}#barra .bl a:not(.wa){color:#c9d1d7;font-size:13px;text-decoration:none}#barra .bl a:not(.wa):hover{color:#fff}
-.wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#07261a;font-weight:600;font-size:12px;padding:6px 11px;border-radius:6px;text-decoration:none}.wa:hover{background:#4ae08a}.wa img{width:15px;height:15px}
+.wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#07261a;font-weight:600;font-size:12px;padding:6px 11px;border-radius:var(--radio);text-decoration:none}.wa:hover{background:#4ae08a}.wa img{width:15px;height:15px}
 main{flex:1;min-height:0;position:relative}
 .vista{display:none;height:100%;overflow-y:auto}
 body.v-invierno #v_invierno,body.v-red #v_red,body.v-produccion #v_produccion,body.v-obra #v_obra{display:block}
 .ancho{max-width:1180px;margin:0 auto;padding:22px 20px 40px}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radio);padding:16px 18px;margin-bottom:16px}
 .card>h3{margin:0 0 2px;font-size:15px}.card>.sup{margin:0 0 10px;color:var(--muted);font-size:12px}
 .nota{font-size:12px;line-height:1.55;color:var(--muted)}.nota b{color:var(--ink)}
 .portada{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-bottom:16px}
-.cifra{background:var(--ink);color:#f9f6ee;border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
+.cifra{background:var(--negro);color:var(--ink);border-radius:var(--radio);padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
 .cifra .eb{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--agua);font-weight:600}
 .cifra .n{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}.cifra .n b{font-size:clamp(64px,9vw,104px);line-height:.95;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cifra .n span{font-size:28px;font-weight:600;color:#c9d1d7}
 .cifra h2{font-size:clamp(18px,2.2vw,23px);margin:0 0 6px;font-weight:600;line-height:1.25}.cifra p{margin:0;color:#b8c3ca;font-size:14px;line-height:1.5}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--acento);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-left:2px solid var(--acento);border-radius:var(--radio);padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
 .kpi b{font-size:28px;line-height:1.1;color:var(--acento);font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35}
 .kpi.v{border-left-color:var(--acento2)}.kpi.v b{color:var(--acento2)}
 .k4{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 .graf{position:relative}.graf svg{display:block;width:100%;height:auto;overflow:visible}
-.graf text{font-size:11px;fill:var(--muted);font-family:"Cascadia Mono",Consolas,monospace}.graf text.et{font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;font-weight:600;fill:var(--ink)}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:#f9f6ee;border-radius:6px;padding:8px 10px;font-size:12px;line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.3);z-index:5;white-space:nowrap;display:none}
+.graf text{font-size:11px;fill:var(--muted);font-family:var(--f-mono)}.graf text.et{font-family:var(--f-ui);font-size:12px;font-weight:600;fill:var(--ink)}
+.tip{position:absolute;pointer-events:none;background:var(--negro);color:var(--ink);border-radius:var(--radio);padding:8px 10px;font-size:12px;line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.3);z-index:5;white-space:nowrap;display:none}
 .tip b{font-size:14px}.tip .f{display:flex;justify-content:space-between;gap:14px;color:#c9d1d7}.tip .f span:last-child{color:#fff;font-variant-numeric:tabular-nums}.tip .t{color:#8f9ba3;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
 .ley{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:12px;color:var(--ink);margin:0 0 8px}.ley i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 table.t{width:100%;border-collapse:collapse}
@@ -51,43 +58,44 @@ table.t th:first-child,table.t td:first-child{text-align:left;white-space:normal
 table.t td small{display:block;color:var(--muted);font-size:11px}table.t tr.base td{color:var(--muted)}table.t td b{font-weight:600}
 .tramos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px}
 .tr{display:grid;grid-template-columns:minmax(0,1fr) 92px 62px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:13px}
-.tr span small{display:block;color:var(--muted);font-size:11px}.tr i{display:block;height:9px;background:var(--rule);border-radius:5px;overflow:hidden}.tr i u{display:block;height:100%;background:var(--acento);border-radius:5px}
+.tr span small{display:block;color:var(--muted);font-size:11px}.tr i{display:block;height:9px;background:var(--rule);border-radius:var(--radio);overflow:hidden}.tr i u{display:block;height:100%;background:var(--acento);border-radius:var(--radio)}
 .tr b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.tr.lleno i u{background:var(--rosa)}.tr.lleno b{color:var(--rosa)}
 .reg{display:grid;gap:7px;max-width:560px}.reg .r{display:grid;grid-template-columns:150px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px}
-.reg .r i{display:block;height:10px;border-radius:0 5px 5px 0;background:var(--rosa)}.reg .r b{text-align:right;font-variant-numeric:tabular-nums}
+.reg .r i{display:block;height:10px;border-radius:0 2px 2px 0;background:var(--rosa)}.reg .r b{text-align:right;font-variant-numeric:tabular-nums}
 .pie{font-size:12px;color:var(--muted);line-height:1.55;margin:4px 2px 0}
 /* la vista del gasoducto: mapa a pantalla completa con la línea de tiempo, y el panel al costado */
 #v_obra{overflow:hidden}
 .obra{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100%}
 .omapa{position:relative;min-height:0;background:#0c1116}
 #ob_map{position:absolute;inset:0;background:#0c1116}
-.oley{position:absolute;right:54px;top:12px;z-index:500;background:rgba(12,17,22,.84);color:#f9f6ee;border-radius:8px;padding:10px 12px;font-size:12px;display:grid;gap:6px;pointer-events:none}
-.oley span{display:flex;align-items:center;gap:9px;white-space:nowrap}.oley i{flex:none;width:26px;height:0;border-top:4px solid var(--agua)}
+.oley{position:absolute;right:54px;top:12px;z-index:500;background:rgba(12,17,22,.84);color:var(--ink);border-radius:var(--radio);padding:10px 12px;font-size:12px;display:grid;gap:6px;pointer-events:none}
+.oley span{display:flex;align-items:center;gap:9px;white-space:nowrap}.oley i{flex:none;width:26px;height:0;border-top:2px solid var(--agua)}
 .oley i.nu{border-top-color:#ff5aa5;border-top-width:6px}.oley i.ce{border-top:2px dashed #fff}.oley i.ap{border-top:2px dotted rgba(255,255,255,.75)}
 .oley i.py{border-top:4px dashed var(--proy)}.oley b{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#aeb9c1;font-weight:600}.oley b+span~b{margin-top:5px}
 .oley.sinpy .py{display:none}.oley .ch{display:none}
-.otiempo{position:absolute;left:12px;right:12px;bottom:22px;z-index:500;background:rgba(12,17,22,.88);color:#f9f6ee;border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.otiempo{position:absolute;left:12px;right:12px;bottom:22px;z-index:500;background:rgba(12,17,22,.88);color:var(--ink);border-radius:var(--radio);padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center}
 .otiempo button{width:38px;height:38px;border-radius:50%;border:0;background:var(--agua);color:#0c1116;display:grid;place-items:center;padding:0}.otiempo button:hover{background:#6fe3ff}
 .otiempo button svg{width:16px;height:16px;display:block}
 .otiempo input{width:100%;accent-color:var(--agua);margin:0;cursor:pointer}
 .otiempo .oper{text-align:right;line-height:1.3;min-width:0}.otiempo .oper b{display:block;font-size:15px;white-space:nowrap}.otiempo .oper span{display:block;font-size:11.5px;color:#b8c3ca;white-space:nowrap}
-.otiempo .marcas{grid-column:2;display:flex;justify-content:space-between;font-size:10.5px;color:#8f9ba3;font-family:"Cascadia Mono",Consolas,monospace;margin-top:-4px;padding:0 2px}
-.otip{position:absolute;z-index:600;pointer-events:none;background:var(--ink);color:#f9f6ee;border-radius:6px;padding:7px 10px;font-size:12px;line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.4);white-space:nowrap;display:none}
+.otiempo .marcas{grid-column:2;display:flex;justify-content:space-between;font-size:10.5px;color:#8f9ba3;font-family:var(--f-mono);margin-top:-4px;padding:0 2px}
+.otip{position:absolute;z-index:600;pointer-events:none;background:var(--negro);color:var(--ink);border-radius:var(--radio);padding:7px 10px;font-size:12px;line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.4);white-space:nowrap;display:none}
 .otip b{display:block;font-size:13px}.otip span{display:block;color:#c9d1d7}.otip span.py{color:#c9b8ff}
-.leaflet-tooltip.olugar{background:rgba(12,17,22,.84);border:0;color:#f9f6ee;font:600 12px "Segoe UI",system-ui,sans-serif;padding:3px 8px;box-shadow:none}.leaflet-tooltip.olugar::before{display:none}
+.leaflet-tooltip.olugar{background:rgba(12,17,22,.84);border:0;color:var(--ink);font:600 12px var(--f-ui);padding:3px 8px;box-shadow:none}.leaflet-tooltip.olugar::before{display:none}
 .opanel{overflow-y:auto;padding:16px 16px 28px;border-left:1px solid var(--rule)}
 .opanel .cifra{margin-bottom:12px;padding:18px 20px}.opanel .cifra .n b{font-size:76px}
-.opanel .avz{height:8px;border-radius:4px;background:rgba(255,255,255,.16);margin:10px 0 10px;overflow:hidden}.opanel .avz u{display:block;height:100%;background:var(--agua);border-radius:4px;transition:width .35s}
+.opanel .avz{height:8px;border-radius:var(--radio);background:rgba(255,255,255,.16);margin:10px 0 10px;overflow:hidden}.opanel .avz u{display:block;height:100%;background:var(--agua);border-radius:var(--radio);transition:width .35s}
 .opanel .kpis{margin-bottom:12px}.opanel .kpi b{font-size:24px}
 .opanel .card{margin-bottom:12px;padding:14px 16px}
 .ficha{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:13px;margin:6px 0 0}.ficha dt{color:var(--muted)}.ficha dd{margin:0;font-weight:600}
 
 #barra .sect{display:flex;align-items:center;gap:2px;flex:none}
-#barra .sect a{display:inline-flex;align-items:center;color:#c9d1d7;text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:14px;white-space:nowrap}
-#barra .sect a:hover{color:#fff;background:rgba(255,255,255,.1)}
-#barra .sect a.on{background:#0b6b7a;color:#fff}
-#barra .sect a.ini{padding:5px 7px}#barra .sect a.ini svg{width:16px;height:16px;display:block}
-#barra .sect+h1{padding-left:14px;border-left:1px solid rgba(255,255,255,.2)}
+#barra .sect a{display:inline-flex;align-items:center;color:#8b9dab;text-decoration:none;font:600 11px/1.2 "IBM Plex Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:2px;white-space:nowrap}
+#barra .sect a:hover{color:#e3eaef;background:rgba(255,255,255,.05)}
+#barra .sect a.on{background:rgba(111,211,198,.12);color:#6fd3c6;box-shadow:inset 0 -2px 0 #6fd3c6}
+#barra .sect a:focus-visible{outline:2px solid #6fd3c6;outline-offset:2px}
+#barra .sect a.ini{padding:6px 7px}#barra .sect a.ini svg{width:16px;height:16px;display:block}
+#barra .sect+h1{padding-left:14px;border-left:1px solid #24323d}
 @media(max-width:1240px) and (min-width:821px){#barra .sect+h1 .tag{display:none}}
 @media(max-width:1090px) and (min-width:821px){#barra .sect+h1{display:none}}
 
@@ -114,6 +122,31 @@ table.t td small{display:block;color:var(--muted);font-size:11px}table.t tr.base
   #barra .sect+h1{padding-left:0;border-left:0}
 }
 
+
+/* --- Instrumento: barra de estado, letra de máquina en cifras y rótulos, controles del mapa */
+#barra{background:var(--bg)!important;color:var(--ink);border-bottom:1px solid var(--rule)}
+#barra h1{font-size:17px;letter-spacing:.01em}
+#barra .tag{font-family:var(--f-mono);color:var(--acento);background:var(--acento-fondo);border:1px solid rgba(111,211,198,.4)}
+#barra .vistas button{color:var(--muted);font:600 11.5px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 14px}
+#barra .vistas button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+#barra .vistas button.on{background:var(--acento-fondo);color:var(--acento);box-shadow:inset 0 -2px 0 var(--acento)}
+#cinta{font:500 11.5px/1 var(--f-mono);border-top:0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.cifra,.tip,.otip,.pill,.leaflet-tooltip.tt{border:1px solid var(--rule-2)}
+.cifra .eb,h2.rot,.card>h3+.sup+.mono,.oley b,.tip .t{font-family:var(--f-mono)}
+.cifra .eb,h2.rot{letter-spacing:.14em}
+.kpi b,.cifra .n b,.cot .cp,.fk b,.pop .pp b,.ctl .a,.otiempo .oper b{font-family:var(--f-mono);font-weight:500;letter-spacing:-.02em}
+.cifra .n b{letter-spacing:-.05em}
+.ctl button,.pop button{font:600 11px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.leaflet-container{background:var(--negro);font-family:var(--f-ui)}
+.leaflet-tile-pane{filter:saturate(.5) brightness(.8) contrast(1.08)}
+.leaflet-bar,.leaflet-control-zoom{border:1px solid var(--rule-2)!important;border-radius:var(--radio)!important;box-shadow:none!important}
+.leaflet-bar a,.leaflet-control-zoom a{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--rule)!important;border-radius:0!important;font-family:var(--f-mono)!important}
+.leaflet-bar a:hover{background:var(--panel-2)!important;color:var(--acento)!important}
+.leaflet-control-attribution{background:rgba(15,23,30,.86)!important;color:var(--muted)!important;font:10px/1.6 var(--f-mono)!important}
+.leaflet-control-attribution a{color:var(--muted)!important}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--rule-2);border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
 </style>
 </head>
 <body class="v-invierno">
@@ -190,7 +223,7 @@ table.t td small{display:block;color:var(--muted);font-size:11px}table.t tr.base
   <div class="card">
     <h3>Producción de gas por cuenca, mes a mes</h3>
     <p class="sup" id="pr_sup"></p>
-    <div class="ley"><span><i style="background:#0b6b7a"></i>Cuenca Neuquina</span><span><i style="background:#7b2cbf"></i>El resto del país</span></div>
+    <div class="ley"><span><i style="background:#6fd3c6"></i>Cuenca Neuquina</span><span><i style="background:#b388ff"></i>El resto del país</span></div>
     <div class="graf" id="pr_graf"></div>
     <p class="nota" style="margin:10px 0 0"><b>Qué muestra.</b> Todo el crecimiento salió de la cuenca Neuquina; las demás cayeron. En el invierno de 2026 Neuquén produjo 121 millones de m³ por día y los gasoductos que salen de la cuenca suman 99 de capacidad: la cuenca produce lo que el caño deja sacar.</p>
   </div>
@@ -261,13 +294,13 @@ function barrasV(el,o){
   const vmax=Math.max(...o.vals.filter(v=>v!=null))*1.05,ps=paso(vmax),tope=Math.ceil(vmax/ps-1e-9)*ps;
   const an=(W-m.l-m.r)/n,y=v=>m.t+(1-v/tope)*(Ht-m.t-m.b),bw=Math.min(an-2,Math.max(6,an*.72));
   let s=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(o.titulo||"")}">`;
-  for(let v=0;v<=tope+1e-9;v+=ps)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"#d6cdb9":"#8a8f94"}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v)}</text>`;
+  for(let v=0;v<=tope+1e-9;v+=ps)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"#24323d":"#5b6f7d"}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v)}</text>`;
   const cada=an<34?2:1;
   o.cats.forEach((c,i)=>{const xc=m.l+an*(i+.5),v=o.vals[i];
     if((n-1-i)%cada===0)s+=`<text x="${xc}" y="${Ht-6}" text-anchor="middle">${c}</text>`;
     if(v==null){s+=`<text x="${xc}" y="${y(0)-6}" text-anchor="middle">·</text>`;return}
     const ya=y(v),r=Math.min(4,bw/2,(y(0)-ya)/2);
-    s+=`<path class="b" data-i="${i}" d="M${xc-bw/2},${y(0)}V${ya+r}q0,${-r} ${r},${-r}h${bw-2*r}q${r},0 ${r},${r}V${y(0)}Z" fill="${o.color||"#0b6b7a"}"/>`;
+    s+=`<path class="b" data-i="${i}" d="M${xc-bw/2},${y(0)}V${ya+r}q0,${-r} ${r},${-r}h${bw-2*r}q${r},0 ${r},${r}V${y(0)}Z" fill="${o.color||"#6fd3c6"}"/>`;
     if(o.etiquetas&&(i===n-1||v===Math.max(...o.vals.filter(q=>q!=null))))s+=`<text class="et" x="${xc}" y="${ya-6}" text-anchor="middle">${nf(v,o.dec||0)}</text>`});
   el.innerHTML=s+`</svg><div class="tip"></div>`;
   const svg=el.querySelector("svg"),tip=el.querySelector(".tip");
@@ -282,11 +315,11 @@ function lineas(el,o){
   const vmax=Math.max(...o.series.flatMap(s=>s.vals))*1.05,ps=paso(vmax),tope=Math.ceil(vmax/ps-1e-9)*ps;
   const x=i=>m.l+i/(n-1)*(W-m.l-m.r),y=v=>m.t+(1-v/tope)*(Ht-m.t-m.b);
   let s=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(o.titulo||"")}">`;
-  for(let v=0;v<=tope+1e-9;v+=ps)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"#d6cdb9":"#8a8f94"}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v)}</text>`;
+  for(let v=0;v<=tope+1e-9;v+=ps)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"#24323d":"#5b6f7d"}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v)}</text>`;
   const cada=W<520?4:2;
-  for(let i=0;i<n;i++)if(o.eje[i].endsWith("-01")){const a=+o.eje[i].slice(0,4);s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${Ht-m.b}" y2="${Ht-m.b+4}" stroke="#8a8f94"/>`;if(a%cada===0&&x(i)<W-m.r-24)s+=`<text x="${x(i)+3}" y="${Ht-6}">${a}</text>`}
-  o.series.forEach(q=>{s+=`<path d="M${q.vals.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("L")}" fill="none" stroke="${q.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(n-1)}" cy="${y(q.vals[n-1])}" r="4" fill="${q.color}" stroke="#f9f6ee" stroke-width="2"/>`});
-  s+=`<g class="cur" style="display:none"><line y1="${m.t}" y2="${Ht-m.b}" stroke="#17212b" stroke-width="1"/>${o.series.map(q=>`<circle r="4.5" fill="#f9f6ee" stroke="${q.color}" stroke-width="2"/>`).join("")}</g><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${Ht-m.t-m.b}" fill="transparent" style="cursor:crosshair"/></svg><div class="tip"></div>`;
+  for(let i=0;i<n;i++)if(o.eje[i].endsWith("-01")){const a=+o.eje[i].slice(0,4);s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${Ht-m.b}" y2="${Ht-m.b+4}" stroke="#5b6f7d"/>`;if(a%cada===0&&x(i)<W-m.r-24)s+=`<text x="${x(i)+3}" y="${Ht-6}">${a}</text>`}
+  o.series.forEach(q=>{s+=`<path d="M${q.vals.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("L")}" fill="none" stroke="${q.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(n-1)}" cy="${y(q.vals[n-1])}" r="4" fill="${q.color}" stroke="#131e27" stroke-width="2"/>`});
+  s+=`<g class="cur" style="display:none"><line y1="${m.t}" y2="${Ht-m.b}" stroke="#e3eaef" stroke-width="1"/>${o.series.map(q=>`<circle r="4.5" fill="#e3eaef" stroke="${q.color}" stroke-width="2"/>`).join("")}</g><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${Ht-m.t-m.b}" fill="transparent" style="cursor:crosshair"/></svg><div class="tip"></div>`;
   el.innerHTML=s;
   const svg=el.querySelector("svg"),cur=el.querySelector(".cur"),tip=el.querySelector(".tip"),zona=el.querySelector("rect"),pts=cur.querySelectorAll("circle");
   const mover=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/(W-m.l-m.r)*(n-1))));
@@ -309,7 +342,7 @@ function dibInvierno(){
   const C=I.filter(x=>x.importado!=null);
   barrasV($("iv_imp"),{cats:C.map(x=>x.anio),vals:C.map(x=>x.importado),etiquetas:true,titulo:"Parte importada del gas de cada invierno",
     detalle:i=>`<div class="t">Invierno de ${C[i].anio}</div><b>${nf(C[i].importado,1)} % importado</b><div class="f"><span>GNL en barco</span><span>${nf(C[i].gnl)}</span></div><div class="f"><span>Por el norte</span><span>${nf(C[i].norte)}</span></div><div class="f"><span>Techo de gas propio</span><span>${nf(C[i].propio_max,0)} MMm³/d</span></div>`});
-  barrasV($("iv_gnl"),{cats:I.map(x=>x.anio),vals:I.map(x=>x.gnl),color:"#7b2cbf",etiquetas:true,titulo:"GNL por barco en cada invierno",
+  barrasV($("iv_gnl"),{cats:I.map(x=>x.anio),vals:I.map(x=>x.gnl),color:"#b388ff",etiquetas:true,titulo:"GNL por barco en cada invierno",
     detalle:i=>`<div class="t">Invierno de ${I[i].anio}</div><b>${nf(I[i].gnl)} millones de m³</b><div class="f"><span>Buques, aproximado</span><span>${nf(I[i].buques,0)}</span></div>`});
   $("iv_27sup").textContent=`Con la producción y la red de 2026, y el tiempo que hizo en cada uno de los ${G.climas} inviernos desde 1997.`;
   $("iv_27").innerHTML=G.invierno_2027.map(x=>`<tr><td><b>${x.clima}</b></td><td>${nf(x.dias)}</td><td>${nf(x.faltante)}</td><td>${nf(x.gnl)}</td></tr>`).join("");
@@ -332,7 +365,7 @@ function dibProduccion(){
     [nf(cuota*100,0)+" %","Del gas del país sale de Neuquén",""],
     [nf(P.no_convencional_pct,0)+" %","Es gas no convencional (shale y tight)","v"]].map(k=>`<div class="kpi ${k[2]}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
   $("pr_sup").textContent=`En millones de m³ por día, desde ${mesTxt(P.eje[0])} hasta ${mesTxt(P.ultimo)}. Pasá el cursor para ver cada mes.`;
-  lineas($("pr_graf"),{eje:P.eje,titulo:"Producción de gas por cuenca",series:[{nombre:"Cuenca Neuquina",color:"#0b6b7a",vals:P.neuquina},{nombre:"El resto del país",color:"#7b2cbf",vals:P.resto}],
+  lineas($("pr_graf"),{eje:P.eje,titulo:"Producción de gas por cuenca",series:[{nombre:"Cuenca Neuquina",color:"#6fd3c6",vals:P.neuquina},{nombre:"El resto del país",color:"#b388ff",vals:P.resto}],
     detalle:i=>`<div class="t">${cap(mesTxt(P.eje[i]))}</div><b>${nf(P.total[i],1)} MMm³ por día</b><div class="f"><span>Cuenca Neuquina</span><span>${nf(P.neuquina[i],1)}</span></div><div class="f"><span>El resto del país</span><span>${nf(P.resto[i],1)}</span></div>`});
 }
 // ---------------------------------------------------------------- la vista del gasoducto
@@ -374,7 +407,7 @@ function mapaObra(){
   // lugar para los rótulos de las puntas y, en el celular, para las referencias, que van en una tira arriba
   OM.fitBounds(todo,{paddingTopLeft:chico?[Y?112:40,114]:[Y?172:40,44],paddingBottomRight:chico?[60,150]:[150,120]});
   const corr={left:[-8,0],right:[8,0],top:[0,-8],bottom:[0,8]};
-  const lugar=(p,t,dir,relleno)=>L.circleMarker(ll(p),{radius:5,color:"#0c1116",weight:2,fillColor:relleno||"#f9f6ee",fillOpacity:1,interactive:false}).addTo(OM)
+  const lugar=(p,t,dir,relleno)=>L.circleMarker(ll(p),{radius:5,color:"#0c1116",weight:2,fillColor:relleno||"#e3eaef",fillOpacity:1,interactive:false}).addTo(OM)
     .bindTooltip(t,{permanent:true,direction:dir,className:"olugar",offset:corr[dir]});
   lugar(P[0],"Tratayén","top");lugar(P[P.length-1],"San Antonio Oeste",chico?"left":"right");
   if(Y){lugar(Y.puntos[0],chico?"Meseta Buena<br>Esperanza":"Meseta Buena Esperanza","left",COLOR_PY);lugar(Y.puntos[Y.puntos.length-1],"Punta Colorada",chico?"bottom":"right",COLOR_PY)}
@@ -403,15 +436,15 @@ function grafObra(){
   const vmax=Math.max(...P.map(p=>p.km),...I.map(i=>i.pista_km))*1.1,ps=paso(vmax),tope=Math.ceil(vmax/ps-1e-9)*ps;
   const x=v=>m.l+(v-t0)/(t1-t0)*(W-m.l-m.r),y=v=>m.t+(1-v/tope)*(Ht-m.t-m.b);
   let s=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Kilómetros de pista abierta por quincena">`;
-  for(let v=0;v<=tope+1e-9;v+=ps)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"#d6cdb9":"#8a8f94"}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v)}</text>`;
-  for(let d=new Date(t0);d.getTime()<t1;d.setUTCMonth(d.getUTCMonth()+1)){const xm=x(d.getTime());s+=`<line x1="${xm}" x2="${xm}" y1="${Ht-m.b}" y2="${Ht-m.b+4}" stroke="#8a8f94"/><text x="${xm+3}" y="${Ht-6}">${cap(MES[d.getUTCMonth()].slice(0,3))}</text>`}
-  s+=`<path d="M${P.map(p=>`${x(t(p.hasta)).toFixed(1)},${y(p.km).toFixed(1)}`).join("L")}" fill="none" stroke="#0b6b7a" stroke-width="2" stroke-linejoin="round"/>`;
+  for(let v=0;v<=tope+1e-9;v+=ps)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"#24323d":"#5b6f7d"}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v)}</text>`;
+  for(let d=new Date(t0);d.getTime()<t1;d.setUTCMonth(d.getUTCMonth()+1)){const xm=x(d.getTime());s+=`<line x1="${xm}" x2="${xm}" y1="${Ht-m.b}" y2="${Ht-m.b+4}" stroke="#5b6f7d"/><text x="${xm+3}" y="${Ht-6}">${cap(MES[d.getUTCMonth()].slice(0,3))}</text>`}
+  s+=`<path d="M${P.map(p=>`${x(t(p.hasta)).toFixed(1)},${y(p.km).toFixed(1)}`).join("L")}" fill="none" stroke="#6fd3c6" stroke-width="2" stroke-linejoin="round"/>`;
   const sel=O.periodos[oK];
-  P.forEach(p=>{const on=p===sel;s+=`<circle cx="${x(t(p.hasta))}" cy="${y(p.km)}" r="${on?6.5:4.5}" fill="${p.completa?"#0b6b7a":"#f9f6ee"}" stroke="${on?"#17212b":"#0b6b7a"}" stroke-width="2"/>`});
+  P.forEach(p=>{const on=p===sel;s+=`<circle cx="${x(t(p.hasta))}" cy="${y(p.km)}" r="${on?6.5:4.5}" fill="${p.completa?"#6fd3c6":"#e3eaef"}" stroke="${on?"#e3eaef":"#6fd3c6"}" stroke-width="2"/>`});
   const R=I.map(i=>({i,x:x(t(i.fecha)),y:y(i.pista_km)}));             // un rombo por cada vez que informó la obra
   if(sel.hasta){const xs=x(t(sel.hasta)),ys=y(sel.km),junto=R.some(r=>Math.abs(xs-r.x)<46&&Math.abs(ys-r.y)<40);   // al lado de un rombo, la cifra va abajo
     s+=junto?`<text class="et" x="${xs+4}" y="${ys+25}" text-anchor="middle">${nf(Math.floor(sel.km+1e-6))}</text>`:`<text class="et" x="${xs-9}" y="${ys-9}" text-anchor="end">${nf(Math.floor(sel.km+1e-6))}</text>`}
-  R.forEach(r=>{s+=`<path d="M${r.x},${r.y-7}l7,7l-7,7l-7,-7Z" fill="#d02e7f" stroke="#f9f6ee" stroke-width="2"/><text class="et" x="${r.x-11}" y="${r.y-7}" text-anchor="end">Informado: ${nf(r.i.pista_km)}</text>`});
+  R.forEach(r=>{s+=`<path d="M${r.x},${r.y-7}l7,7l-7,7l-7,-7Z" fill="#ff3d9a" stroke="#131e27" stroke-width="2"/><text class="et" x="${r.x-11}" y="${r.y-7}" text-anchor="end">Informado: ${nf(r.i.pista_km)}</text>`});
   P.forEach(p=>{s+=`<circle class="h" data-i="${O.periodos.indexOf(p)}" cx="${x(t(p.hasta))}" cy="${y(p.km)}" r="13" fill="transparent" style="cursor:pointer"/>`});
   R.forEach((r,k)=>{s+=`<circle class="h" data-i="inf${k}" cx="${r.x}" cy="${r.y}" r="11" fill="transparent"/>`});
   s+=`</svg><div class="tip"></div>`;

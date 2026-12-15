@@ -5,28 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Litio desde el satélite</title>
 <meta name="description" content="Las piletas de litio de la Argentina medidas desde el satélite, mes a mes, y el mapa de la cartera minera oficial.">
-<meta name="theme-color" content="#0c1116">
+<meta name="theme-color" content="#0f171e">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://server.arcgisonline.com https://unpkg.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
-:root{--bg:#ece6d8;--panel:#f9f6ee;--ink:#17212b;--muted:#5d6974;--rule:#d6cdb9;--acento:#0b6b7a;--acento2:#7b2cbf;--rosa:#d02e7f;--agua:#19d3ff;--bar:50px;--cin:30px;--sube:#0a7d55;--baja:#b3261e}
+/* Sur Analytics · camino A «Instrumento» (vaca-muerta-mapa/marca/instrumento.css). Letras IBM Plex (OFL) */
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:400;font-style:normal;font-display:swap;src:url(fuentes/ibm-plex-sans-condensed-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:500;font-style:normal;font-display:swap;src:url(fuentes/ibm-plex-sans-condensed-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(fuentes/ibm-plex-sans-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:url(fuentes/ibm-plex-mono-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-style:normal;font-display:swap;src:url(fuentes/ibm-plex-mono-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;font-style:normal;font-display:swap;src:url(fuentes/ibm-plex-mono-600.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0f171e;--panel:#131e27;--panel-2:#17232d;--ink:#e3eaef;--ink-2:#b8c6d1;--muted:#8b9dab;--rule:#24323d;--rule-2:#2f414e;--acento:#6fd3c6;--acento-fondo:rgba(111,211,198,.12);--acento2:#b388ff;--rosa:#ff3d9a;--agua:#19d3ff;--negro:#0b1218;--sube:#36d399;--baja:#ff7aa2;--f-ui:"IBM Plex Sans Condensed","Segoe UI",system-ui,sans-serif;--f-mono:"IBM Plex Mono",Consolas,monospace;--radio:2px;--bar:50px;--cin:30px}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;font-size:14px;display:flex;flex-direction:column}
-.mono{font-family:"Cascadia Mono",Consolas,monospace}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px;display:flex;flex-direction:column}
+.mono{font-family:var(--f-mono)}
 button{font-family:inherit;cursor:pointer}
 a{color:var(--acento)}
 
 /* Barra y cinta */
-#barra{flex:none;height:var(--bar);display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--ink);color:#f9f6ee;min-width:0;z-index:1700}
+#barra{flex:none;height:var(--bar);display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--negro);color:var(--ink);min-width:0;z-index:1700}
 #barra h1{font-size:16px;margin:0;white-space:nowrap;font-weight:600}
-#barra .tag{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:2px}
+#barra .tag{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:2px 7px;border-radius:var(--radio);margin-left:6px;vertical-align:2px}
 #barra .vistas{display:flex;gap:2px;margin-left:10px}
-#barra .vistas button{background:transparent;color:#c9d1d7;border:0;border-radius:6px;padding:7px 15px;font-weight:500;font-size:14px}
-#barra .vistas button:hover{color:#fff;background:rgba(255,255,255,.08)}#barra .vistas button.on{background:#f9f6ee;color:#17212b;font-weight:600}
+#barra .vistas button{background:transparent;color:#c9d1d7;border:0;border-radius:var(--radio);padding:7px 15px;font-weight:500;font-size:14px}
+#barra .vistas button:hover{color:#fff;background:rgba(255,255,255,.08)}#barra .vistas button.on{background:var(--ink);color:var(--negro);font-weight:600}
 #barra .bl{display:flex;align-items:center;gap:16px;margin-left:auto;white-space:nowrap}
-.wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#07261a;font-weight:600;font-size:12px;padding:6px 11px;border-radius:6px;text-decoration:none}.wa:hover{background:#4ae08a}.wa img{width:15px;height:15px}
-#cinta{flex:none;height:var(--cin);background:#0f161d;border-top:1px solid rgba(255,255,255,.09);color:#dfe5ea;display:flex;align-items:center;overflow:hidden;font-size:12.5px;white-space:nowrap;z-index:1600}
-#cinta .fijo{flex:none;height:100%;display:flex;align-items:center;padding:0 12px 0 14px;color:#8f9ba3;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#0f161d;border-right:1px solid rgba(255,255,255,.12);position:relative;z-index:1}
+.wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#07261a;font-weight:600;font-size:12px;padding:6px 11px;border-radius:var(--radio);text-decoration:none}.wa:hover{background:#4ae08a}.wa img{width:15px;height:15px}
+#cinta{flex:none;height:var(--cin);background:var(--negro);border-top:1px solid rgba(255,255,255,.09);color:#dfe5ea;display:flex;align-items:center;overflow:hidden;font-size:12.5px;white-space:nowrap;z-index:1600}
+#cinta .fijo{flex:none;height:100%;display:flex;align-items:center;padding:0 12px 0 14px;color:#8f9ba3;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--negro);border-right:1px solid rgba(255,255,255,.12);position:relative;z-index:1}
 #cinta .pista{display:flex;animation:cinta 80s linear infinite;will-change:transform}#cinta:hover .pista{animation-play-state:paused}
 #cinta .it{padding:0 22px;cursor:pointer;display:inline-flex;gap:7px;align-items:baseline}#cinta .it b{font-weight:600;color:#fff}#cinta .it i{font-style:normal;font-weight:600}
 #cinta .up{color:#36d399}#cinta .dn{color:#ff8fa3}#cinta small{color:#8f9ba3;font-size:11px}
@@ -38,27 +45,27 @@ main{flex:1;min-height:0;position:relative}
 .vista{display:none;height:100%;overflow-y:auto}
 body.v-indice #v_indice,body.v-proyectos #v_proyectos,body.v-finanzas #v_finanzas{display:block}body.v-mapa #v_mapa{display:grid}
 .ancho{max-width:1180px;margin:0 auto;padding:22px 20px 40px}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radio);padding:16px 18px;margin-bottom:16px}
 .card>h3{margin:0 0 2px;font-size:15px}.card>.sup{margin:0 0 10px;color:var(--muted);font-size:12px}
 h2.rot{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acento);margin:0 0 8px;font-weight:600}
-.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--ink);color:#f9f6ee;white-space:nowrap}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:var(--radio);background:var(--negro);color:var(--ink);white-space:nowrap}
 .pill.c{background:var(--acento2)}.pill.o{background:var(--rule);color:var(--ink)}
 .up{color:var(--sube)}.dn{color:var(--baja)}
 .nota{font-size:12px;line-height:1.55;color:var(--muted)}.nota b{color:var(--ink)}
 
 /* Índice */
 .portada{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-bottom:16px}
-.cifra{background:var(--ink);color:#f9f6ee;border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
+.cifra{background:var(--negro);color:var(--ink);border-radius:var(--radio);padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
 .cifra .eb{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--agua);font-weight:600}
 .cifra .n{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}.cifra .n b{font-size:clamp(64px,9vw,104px);line-height:.95;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cifra .n span{font-size:28px;font-weight:600;color:#c9d1d7}
 .cifra h2{font-size:clamp(18px,2.2vw,23px);margin:0 0 6px;font-weight:600;line-height:1.25}.cifra p{margin:0;color:#b8c3ca;font-size:14px;line-height:1.5}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--acento);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-left:2px solid var(--acento);border-radius:var(--radio);padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
 .kpi b{font-size:28px;line-height:1.1;color:var(--acento);font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35}
 .kpi.v{border-left-color:var(--acento2)}.kpi.v b{color:var(--acento2)}
 .graf{position:relative}.graf svg{display:block;width:100%;height:auto;overflow:visible}
-.graf text{font-size:11px;fill:var(--muted);font-family:"Cascadia Mono",Consolas,monospace}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:#f9f6ee;border-radius:6px;padding:8px 10px;font-size:12px;line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.3);z-index:5;white-space:nowrap;display:none}
+.graf text{font-size:11px;fill:var(--muted);font-family:var(--f-mono)}
+.tip{position:absolute;pointer-events:none;background:var(--negro);color:var(--ink);border-radius:var(--radio);padding:8px 10px;font-size:12px;line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.3);z-index:5;white-space:nowrap;display:none}
 .tip b{font-size:14px}.tip .f{display:flex;justify-content:space-between;gap:14px;color:#c9d1d7}.tip .f span:last-child{color:#fff;font-variant-numeric:tabular-nums}.tip .t{color:#8f9ba3;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
 table.rk{width:100%;border-collapse:collapse}
 table.rk th{font-size:11px;font-weight:600;color:var(--muted);text-align:left;padding:6px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
@@ -66,56 +73,56 @@ table.rk td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:
 table.rk tr:last-child td{border-bottom:0}table.rk tbody tr{cursor:pointer}table.rk tbody tr:hover{background:var(--bg)}
 table.rk .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 table.rk .nom b{display:block;font-size:14px}table.rk .nom span{font-size:12px;color:var(--muted)}
-.barra-h{display:flex;align-items:center;gap:8px;min-width:150px}.barra-h i{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--acento)}.barra-h b{font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.barra-h{display:flex;align-items:center;gap:8px;min-width:150px}.barra-h i{display:block;height:8px;border-radius:0 2px 2px 0;background:var(--acento)}.barra-h b{font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
 .ir{color:var(--acento);font-weight:700}
-.aviso{background:var(--bg);border-left:4px solid var(--acento2);border-radius:6px;padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.5}
-.fuera{display:inline-block;font-size:10px;font-weight:600;color:var(--muted);border:1px solid var(--rule);border-radius:10px;padding:1px 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.aviso{background:var(--bg);border-left:2px solid var(--acento2);border-radius:var(--radio);padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.5}
+.fuera{display:inline-block;font-size:10px;font-weight:600;color:var(--muted);border:1px solid var(--rule);border-radius:var(--radio);padding:1px 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 
 /* Proyectos */
 .proy{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
 #pl{display:flex;flex-direction:column;gap:4px;position:sticky;top:0}
-#pl button{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;background:transparent;border:1px solid transparent;border-radius:6px;padding:8px 10px;color:var(--ink);font-size:14px}
+#pl button{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;background:transparent;border:1px solid transparent;border-radius:var(--radio);padding:8px 10px;color:var(--ink);font-size:14px}
 #pl button span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}#pl button:hover{background:var(--panel)}
-#pl button.on{background:var(--panel);border-color:var(--rule);border-left:4px solid var(--acento);font-weight:600}
-#pl_sel{display:none;width:100%;padding:9px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink);font-family:inherit;font-size:15px;margin-bottom:12px}
+#pl button.on{background:var(--panel);border-color:var(--rule);border-left:2px solid var(--acento);font-weight:600}
+#pl_sel{display:none;width:100%;padding:9px 10px;border:1px solid var(--rule);border-radius:var(--radio);background:var(--panel);color:var(--ink);font-family:inherit;font-size:15px;margin-bottom:12px}
 .fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}.fh h2{font-size:26px;margin:0;letter-spacing:-.01em}
 .fs{color:var(--muted);margin:0 0 14px}
 .fk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-.sat{position:relative;background:#0c1116;border-radius:6px;overflow:hidden;width:100%;aspect-ratio:4/5;max-height:min(600px,72vh)}
+.sat{position:relative;background:#0c1116;border-radius:var(--radio);overflow:hidden;width:100%;aspect-ratio:4/5;max-height:min(600px,72vh)}
 .sat img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.sat img.m{pointer-events:none}
-.sat .et{position:absolute;left:10px;top:10px;background:rgba(12,17,22,.85);color:#f9f6ee;padding:4px 9px;border-radius:4px;font-size:13px;font-weight:600}
+.sat .et{position:absolute;left:10px;top:10px;background:rgba(12,17,22,.85);color:var(--ink);padding:4px 9px;border-radius:var(--radio);font-size:13px;font-weight:600}
 .sat .et small{font-weight:400;color:#b8c3ca;margin-left:6px}
 .ctl{display:flex;align-items:center;gap:10px;margin-top:10px}.ctl input[type=range]{flex:1;accent-color:var(--acento);min-width:0}
-.ctl button{background:var(--acento);color:#fff;border:0;border-radius:5px;padding:6px 12px;font-weight:600;white-space:nowrap}
+.ctl button{background:var(--acento);color:var(--negro);border:0;border-radius:var(--radio);padding:6px 12px;font-weight:600;white-space:nowrap}
 .ctl .a{font-size:15px;min-width:44px;text-align:right;font-weight:600}
 .chk{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:8px;cursor:pointer}.chk input{accent-color:var(--acento)}
 .due{display:grid;gap:7px}.due .d{display:grid;grid-template-columns:minmax(0,1fr) 120px 52px;gap:10px;align-items:center;font-size:13px}
-.due .d span small{color:var(--muted);display:block;font-size:11px}.due .d i{display:block;height:8px;background:var(--rule);border-radius:4px;overflow:hidden}.due .d i u{display:block;height:100%;background:var(--acento2);border-radius:4px}
+.due .d span small{color:var(--muted);display:block;font-size:11px}.due .d i{display:block;height:8px;background:var(--rule);border-radius:var(--radio);overflow:hidden}.due .d i u{display:block;height:100%;background:var(--acento2);border-radius:var(--radio)}
 .due .d b{text-align:right;font-variant-numeric:tabular-nums}
 ul.lee{margin:0;padding-left:18px;line-height:1.6}
 
 /* Mapa */
 #v_mapa{grid-template-columns:300px minmax(0,1fr);height:100%;overflow:hidden}
 #mp{background:var(--bg);border-right:1px solid var(--rule);overflow-y:auto;padding:16px 16px 24px}
-#map{height:100%;background:#2b2a26}
+#map{height:100%;background:var(--negro)}
 .capa{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}.capa input{accent-color:var(--acento)}
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none;border:1px solid #0c1116}
 .capa .c{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 #mp h2{margin-top:18px}#mp h2:first-child{margin-top:0}
-#mp input[type=search]{width:100%;padding:7px 9px;border:1px solid var(--rule);border-radius:5px;background:var(--panel);color:var(--ink);font-family:inherit;font-size:13px}
-.pais{display:grid;grid-template-columns:104px minmax(0,1fr) 26px;gap:8px;align-items:center;font-size:12px;padding:2px 0}.pais i{display:block;height:8px;background:var(--acento);border-radius:0 4px 4px 0}.pais b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.leaflet-popup-content-wrapper{background:var(--panel);color:var(--ink);border-radius:4px;border-left:4px solid var(--acento);font-family:"Segoe UI",sans-serif;font-size:13px}
+#mp input[type=search]{width:100%;padding:7px 9px;border:1px solid var(--rule);border-radius:var(--radio);background:var(--panel);color:var(--ink);font-family:inherit;font-size:13px}
+.pais{display:grid;grid-template-columns:104px minmax(0,1fr) 26px;gap:8px;align-items:center;font-size:12px;padding:2px 0}.pais i{display:block;height:8px;background:var(--acento);border-radius:0 2px 2px 0}.pais b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.leaflet-popup-content-wrapper{background:var(--panel);color:var(--ink);border-radius:var(--radio);border-left:2px solid var(--acento);font-family:var(--f-ui);font-size:13px}
 .leaflet-popup-tip{background:var(--panel)}.leaflet-container{font-family:inherit}
 .pop h4{margin:0 0 3px;font-size:15px}.pop .l{color:var(--muted);font-size:12px;margin-bottom:6px}.pop .dd{font-size:12px;line-height:1.5}
 .pop .pp{margin-top:8px;padding-top:8px;border-top:1px solid var(--rule)}.pop .pp b{color:var(--acento);font-size:18px}
-.pop button{background:var(--acento);color:#fff;border:0;border-radius:5px;padding:5px 10px;font-weight:600;font-size:12px;margin:6px 6px 0 0}
-.leaflet-tooltip.tt{background:#17212b;color:#f9f6ee;border:0;font-size:12px;padding:3px 7px}.leaflet-tooltip.tt::before{display:none}
+.pop button{background:var(--acento);color:var(--negro);border:0;border-radius:var(--radio);padding:5px 10px;font-weight:600;font-size:12px;margin:6px 6px 0 0}
+.leaflet-tooltip.tt{background:var(--negro);color:var(--ink);border:0;font-size:12px;padding:3px 7px}.leaflet-tooltip.tt::before{display:none}
 
 /* Finanzas */
 .cots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:6px}
-.cot{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
-.cot .cn{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.cot .cn b{font-size:14px}.cot .cn span{font-family:"Cascadia Mono",Consolas,monospace;font-size:10px;color:var(--muted)}
+.cot{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radio);padding:12px 14px}
+.cot .cn{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.cot .cn b{font-size:14px}.cot .cn span{font-family:var(--f-mono);font-size:10px;color:var(--muted)}
 .cot .cp{font-size:24px;font-weight:600;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}.cot .cp small{font-size:11px;font-weight:400;color:var(--muted)}
 .cot .cv{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 0 6px}.cot .cv b{font-weight:600}
 .cot svg{display:block;width:100%;height:38px}.cot .cr{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}.cot .cr a{font-weight:600;text-decoration:none;cursor:pointer}
@@ -130,14 +137,40 @@ ul.lee{margin:0;padding-left:18px;line-height:1.6}
   table.rk .ocu{display:none}.barra-h{min-width:90px}
   #v_mapa{grid-template-columns:1fr;grid-template-rows:auto minmax(320px,1fr);overflow-y:auto}#mp{border-right:0;border-bottom:1px solid var(--rule);max-height:40vh}#map{min-height:60vh}
 }
+
+/* --- Instrumento: barra de estado, letra de máquina en cifras y rótulos, controles del mapa */
+#barra{background:var(--bg)!important;color:var(--ink);border-bottom:1px solid var(--rule)}
+#barra h1{font-size:17px;letter-spacing:.01em}
+#barra .tag{font-family:var(--f-mono);color:var(--acento);background:var(--acento-fondo);border:1px solid rgba(111,211,198,.4)}
+#barra .vistas button{color:var(--muted);font:600 11.5px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 14px}
+#barra .vistas button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+#barra .vistas button.on{background:var(--acento-fondo);color:var(--acento);box-shadow:inset 0 -2px 0 var(--acento)}
+#cinta{font:500 11.5px/1 var(--f-mono);border-top:0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.cifra,.tip,.otip,.pill,.leaflet-tooltip.tt{border:1px solid var(--rule-2)}
+.cifra .eb,h2.rot,.card>h3+.sup+.mono,.oley b,.tip .t{font-family:var(--f-mono)}
+.cifra .eb,h2.rot{letter-spacing:.14em}
+.kpi b,.cifra .n b,.cot .cp,.fk b,.pop .pp b,.ctl .a,.otiempo .oper b{font-family:var(--f-mono);font-weight:500;letter-spacing:-.02em}
+.cifra .n b{letter-spacing:-.05em}
+.ctl button,.pop button{font:600 11px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.leaflet-container{background:var(--negro);font-family:var(--f-ui)}
+.leaflet-tile-pane{filter:saturate(.5) brightness(.8) contrast(1.08)}
+.leaflet-bar,.leaflet-control-zoom{border:1px solid var(--rule-2)!important;border-radius:var(--radio)!important;box-shadow:none!important}
+.leaflet-bar a,.leaflet-control-zoom a{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--rule)!important;border-radius:0!important;font-family:var(--f-mono)!important}
+.leaflet-bar a:hover{background:var(--panel-2)!important;color:var(--acento)!important}
+.leaflet-control-attribution{background:rgba(15,23,30,.86)!important;color:var(--muted)!important;font:10px/1.6 var(--f-mono)!important}
+.leaflet-control-attribution a{color:var(--muted)!important}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--rule-2);border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
 </style>
 <style>
 #barra .sect{display:flex;align-items:center;gap:2px;flex:none}
-#barra .sect a{display:inline-flex;align-items:center;color:#c9d1d7;text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:14px;white-space:nowrap}
-#barra .sect a:hover{color:#fff;background:rgba(255,255,255,.1)}
-#barra .sect a.on{background:#0b6b7a;color:#fff}
-#barra .sect a.ini{padding:5px 7px}#barra .sect a.ini svg{width:16px;height:16px;display:block}
-#barra .sect+h1{padding-left:14px;border-left:1px solid rgba(255,255,255,.2)}
+#barra .sect a{display:inline-flex;align-items:center;color:#8b9dab;text-decoration:none;font:600 11px/1.2 "IBM Plex Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:2px;white-space:nowrap}
+#barra .sect a:hover{color:#e3eaef;background:rgba(255,255,255,.05)}
+#barra .sect a.on{background:rgba(111,211,198,.12);color:#6fd3c6;box-shadow:inset 0 -2px 0 #6fd3c6}
+#barra .sect a:focus-visible{outline:2px solid #6fd3c6;outline-offset:2px}
+#barra .sect a.ini{padding:6px 7px}#barra .sect a.ini svg{width:16px;height:16px;display:block}
+#barra .sect+h1{padding-left:14px;border-left:1px solid #24323d}
 @media(max-width:1240px) and (min-width:821px){#barra .sect+h1 .tag{display:none}}
 @media(max-width:1090px) and (min-width:821px){#barra .sect+h1{display:none}}
 
@@ -239,7 +272,7 @@ const mesTxt=m=>`${MES[+m.slice(5,7)-1]} de ${m.slice(0,4)}`;
 const fechaTxt=f=>`${+f.slice(8,10)} de ${MES[+f.slice(5,7)-1]} de ${f.slice(0,4)}`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const VISTAS=["indice","proyectos","mapa","finanzas"];
-const MIN={Litio:"#19d3ff",Cobre:"#ff3d9a",Oro:"#eaff3a",Plata:"#f9f6ee",Uranio:"#b388ff",Otros:"#8a8f94"};
+const MIN={Litio:"#19d3ff",Cobre:"#ff3d9a",Oro:"#eaff3a",Plata:"#e3eaef",Uranio:"#b388ff",Otros:"#5b6f7d"};
 const ETAPAS=["Producción","Construcción","Estudios económicos","Exploración","Otros"];
 const RADIO={"Producción":8,"Construcción":7,"Estudios económicos":5.5,"Exploración":4,"Otros":4};
 const CABA=203;
@@ -270,14 +303,14 @@ function curva(el,o){
   const vmax=Math.max(...idx.map(i=>o.serie[i]),.5),ps=paso(vmax),tope=Math.ceil(vmax/ps-1e-9)*ps;
   const x=i=>m.l+(i-i0)/Math.max(1,i1-i0)*(W-m.l-m.r),y=v=>m.t+(1-v/tope)*(Ht-m.t-m.b);
   let s=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(o.titulo||"")}">`;
-  for(let v=0;v<=tope+1e-9;v+=ps)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"#d6cdb9":"#8a8f94"}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v,ps%1?(ps*10%1?2:1):0)}</text>`;
+  for(let v=0;v<=tope+1e-9;v+=ps)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"#24323d":"#5b6f7d"}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v,ps%1?(ps*10%1?2:1):0)}</text>`;
   const cada=W<520?2:1;
-  for(let i=i0;i<=i1;i++)if(o.eje[i].endsWith("-01")){const a=+o.eje[i].slice(0,4);s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${Ht-m.b}" y2="${Ht-m.b+4}" stroke="#8a8f94"/>`;if(a%cada===0&&x(i)<W-m.r-24)s+=`<text x="${x(i)+3}" y="${Ht-6}">${a}</text>`}
+  for(let i=i0;i<=i1;i++)if(o.eje[i].endsWith("-01")){const a=+o.eje[i].slice(0,4);s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${Ht-m.b}" y2="${Ht-m.b+4}" stroke="#5b6f7d"/>`;if(a%cada===0&&x(i)<W-m.r-24)s+=`<text x="${x(i)+3}" y="${Ht-6}">${a}</text>`}
   const pts=idx.map(i=>`${x(i).toFixed(1)},${y(o.serie[i]).toFixed(1)}`);
-  s+=`<path d="M${x(idx[0]).toFixed(1)},${y(0)}L${pts.join("L")}L${x(idx[idx.length-1]).toFixed(1)},${y(0)}Z" fill="#0b6b7a" opacity=".12"/><path d="M${pts.join("L")}" fill="none" stroke="#0b6b7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  if(o.marca!=null&&o.marca>=i0)s+=`<line x1="${x(o.marca)}" x2="${x(o.marca)}" y1="${m.t}" y2="${Ht-m.b}" stroke="#7b2cbf" stroke-width="1.5" stroke-dasharray="4 3"/>`;
-  const u=idx[idx.length-1];s+=`<circle cx="${x(u)}" cy="${y(o.serie[u])}" r="4" fill="#0b6b7a" stroke="#f9f6ee" stroke-width="2"/>`;
-  s+=`<g class="cur" style="display:none"><line y1="${m.t}" y2="${Ht-m.b}" stroke="#17212b" stroke-width="1"/><circle r="4.5" fill="#f9f6ee" stroke="#17212b" stroke-width="2"/></g><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${Ht-m.t-m.b}" fill="transparent" style="cursor:crosshair"/></svg><div class="tip"></div>`;
+  s+=`<path d="M${x(idx[0]).toFixed(1)},${y(0)}L${pts.join("L")}L${x(idx[idx.length-1]).toFixed(1)},${y(0)}Z" fill="#6fd3c6" opacity=".12"/><path d="M${pts.join("L")}" fill="none" stroke="#6fd3c6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(o.marca!=null&&o.marca>=i0)s+=`<line x1="${x(o.marca)}" x2="${x(o.marca)}" y1="${m.t}" y2="${Ht-m.b}" stroke="#b388ff" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  const u=idx[idx.length-1];s+=`<circle cx="${x(u)}" cy="${y(o.serie[u])}" r="4" fill="#6fd3c6" stroke="#131e27" stroke-width="2"/>`;
+  s+=`<g class="cur" style="display:none"><line y1="${m.t}" y2="${Ht-m.b}" stroke="#e3eaef" stroke-width="1"/><circle r="4.5" fill="#e3eaef" stroke="#e3eaef" stroke-width="2"/></g><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${Ht-m.t-m.b}" fill="transparent" style="cursor:crosshair"/></svg><div class="tip"></div>`;
   el.innerHTML=s;
   const svg=el.querySelector("svg"),cur=el.querySelector(".cur"),tip=el.querySelector(".tip"),zona=el.querySelector("rect");
   const mover=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;let best=idx[0];for(const i of idx)if(Math.abs(x(i)-px)<Math.abs(x(best)-px))best=i;
@@ -292,25 +325,25 @@ function barras(el,o){
   const vmax=Math.max(o.capacidad||0,...o.trimestres.map(t=>t[1]))*1.08,ps=paso(vmax),tope=Math.ceil(vmax/ps-1e-9)*ps;
   const x=i=>m.l+(i-i0)/Math.max(1,i1-i0)*(W-m.l-m.r),y=v=>m.t+(1-v/tope)*(Ht-m.t-m.b),dm=(W-m.l-m.r)/Math.max(1,i1-i0);
   let s=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Producción informada por trimestre">`;
-  for(let v=0;v<=tope+1e-9;v+=ps)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"#d6cdb9":"#8a8f94"}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v,ps%1?(ps*10%1?2:1):0)}</text>`;
+  for(let v=0;v<=tope+1e-9;v+=ps)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"#24323d":"#5b6f7d"}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v,ps%1?(ps*10%1?2:1):0)}</text>`;
   const cada=W<520?2:1;
-  for(let i=i0;i<=i1;i++)if(o.eje[i].endsWith("-01")){const a=+o.eje[i].slice(0,4);s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${Ht-m.b}" y2="${Ht-m.b+4}" stroke="#8a8f94"/>`;if(a%cada===0&&x(i)<W-m.r-24)s+=`<text x="${x(i)+3}" y="${Ht-6}">${a}</text>`}
-  if(o.capacidad)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(o.capacidad)}" y2="${y(o.capacidad)}" stroke="#17212b" stroke-width="1" stroke-dasharray="5 4"/><text x="${m.l+4}" y="${y(o.capacidad)-5}" style="fill:#17212b">${o.capacidad_texto||""}</text>`;
+  for(let i=i0;i<=i1;i++)if(o.eje[i].endsWith("-01")){const a=+o.eje[i].slice(0,4);s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${Ht-m.b}" y2="${Ht-m.b+4}" stroke="#5b6f7d"/>`;if(a%cada===0&&x(i)<W-m.r-24)s+=`<text x="${x(i)+3}" y="${Ht-6}">${a}</text>`}
+  if(o.capacidad)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(o.capacidad)}" y2="${y(o.capacidad)}" stroke="#e3eaef" stroke-width="1" stroke-dasharray="5 4"/><text x="${m.l+4}" y="${y(o.capacidad)-5}" style="fill:#e3eaef">${o.capacidad_texto||""}</text>`;
   if(o.sin_dato){const a=o.sin_dato.desde?Math.max(i0,o.eje.indexOf(o.sin_dato.desde)):i0,b=o.sin_dato.hasta?o.eje.indexOf(o.sin_dato.hasta):i1;
-    if(b>a)s+=`<rect x="${x(a)}" y="${m.t}" width="${x(b)-x(a)}" height="${Ht-m.t-m.b}" fill="#17212b" opacity=".05"/><text x="${(x(a)+x(b))/2}" y="${m.t+15}" text-anchor="middle">${esc(o.sin_dato.texto)}</text>`}
+    if(b>a)s+=`<rect x="${x(a)}" y="${m.t}" width="${x(b)-x(a)}" height="${Ht-m.t-m.b}" fill="#e3eaef" opacity=".05"/><text x="${(x(a)+x(b))/2}" y="${m.t+15}" text-anchor="middle">${esc(o.sin_dato.texto)}</text>`}
   const ia=o.arranque?o.eje.indexOf(o.arranque):-1,der=!!(o.sin_dato&&o.sin_dato.desde);
-  if(ia>=i0)s+=`<line x1="${x(ia)}" x2="${x(ia)}" y1="${y(tope*.42)}" y2="${Ht-m.b}" stroke="#7b2cbf" stroke-width="1.5"/><text x="${x(ia)+(der?5:-5)}" y="${y(tope*.42)+4}" text-anchor="${der?"start":"end"}" style="fill:#17212b">${esc(o.arranque_texto||"Arranca la planta")}</text>`;
+  if(ia>=i0)s+=`<line x1="${x(ia)}" x2="${x(ia)}" y1="${y(tope*.42)}" y2="${Ht-m.b}" stroke="#b388ff" stroke-width="1.5"/><text x="${x(ia)+(der?5:-5)}" y="${y(tope*.42)+4}" text-anchor="${der?"start":"end"}" style="fill:#e3eaef">${esc(o.arranque_texto||"Arranca la planta")}</text>`;
   o.trimestres.forEach((t,k)=>{const [a,q]=t[0].split("-").map(Number),ia=o.eje.indexOf(`${a}-${String(q*3-2).padStart(2,"0")}`);if(ia<0)return;
     const xa=x(ia)-dm/2+1,an=dm*3-2,ya=y(t[1]),r=Math.min(4,an/2);
-    s+=`<path class="b" data-k="${k}" d="M${xa},${y(0)}V${ya+r}q0,${-r} ${r},${-r}h${an-2*r}q${r},0 ${r},${r}V${y(0)}Z" fill="#7b2cbf"/>`});
+    s+=`<path class="b" data-k="${k}" d="M${xa},${y(0)}V${ya+r}q0,${-r} ${r},${-r}h${an-2*r}q${r},0 ${r},${r}V${y(0)}Z" fill="#b388ff"/>`});
   el.innerHTML=s+`</svg><div class="tip"></div>`;
   const svg=el.querySelector("svg"),tip=el.querySelector(".tip");
   el.querySelectorAll("path.b").forEach(b=>{const t=o.trimestres[+b.dataset.k],[a,q]=t[0].split("-").map(Number);
     const ver=e=>{const r=svg.getBoundingClientRect();tip.innerHTML=`<div class="t">${TRI[q-1]} trimestre de ${a}</div><b>${nf(t[1]*1000,0)} t</b>`;tip.style.display="block";b.setAttribute("fill","#5a1f8f");
       const tw=tip.offsetWidth,cx=e.clientX-r.left;tip.style.left=Math.max(0,Math.min(r.width-tw,cx+(cx+tw+16>r.width?-tw-12:12)))+"px";tip.style.top=Math.max(0,e.clientY-r.top-tip.offsetHeight-12)+"px"};
-    b.addEventListener("pointermove",ver);b.addEventListener("pointerdown",ver);b.addEventListener("pointerleave",()=>{tip.style.display="none";b.setAttribute("fill","#7b2cbf")})});
+    b.addEventListener("pointermove",ver);b.addEventListener("pointerdown",ver);b.addEventListener("pointerleave",()=>{tip.style.display="none";b.setAttribute("fill","#b388ff")})});
 }
-function chispa(serie,w=132,h=30,color="#0b6b7a"){
+function chispa(serie,w=132,h=30,color="#6fd3c6"){
   const idx=serie.map((v,i)=>v==null?-1:i).filter(i=>i>=0);if(idx.length<2)return"";
   const mx=Math.max(...idx.map(i=>serie[i]),.01),x=i=>2+(i-idx[0])/(idx[idx.length-1]-idx[0])*(w-8),y=v=>h-3-(v/mx)*(h-7),u=idx[idx.length-1];
   return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><path d="M${idx.map(i=>`${x(i).toFixed(1)},${y(serie[i]).toFixed(1)}`).join("L")}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${x(u)}" cy="${y(serie[u])}" r="2.6" fill="${color}"/></svg>`;
@@ -436,7 +469,7 @@ function tarjeta(x){
   const med=P?Object.fromEntries(P.proyectos.map(p=>[p.nombre,p.clave])):{};
   return `<div class="cot"><div class="cn"><b>${x.nombre}</b><span>${x.simbolo}</span></div><div class="cp">${nf(x.ultimo,2)} <small>${x.unidad}${x.plaza?" · "+x.plaza:""}</small></div>
   <div class="cv"><span>Día <b class="${cls(x.var_dia)}">${pc(x.var_dia)}</b></span><span>Mes <b class="${cls(x.var_mes)}">${pc(x.var_mes)}</b></span><span>Año <b class="${cls(x.var_anio)}">${pc(x.var_anio)}</b></span></div>
-  <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pt}" fill="none" stroke="#0b6b7a" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+  <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pt}" fill="none" stroke="#6fd3c6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
   ${pr.length?`<div class="cr">En la Argentina: ${pr.map(p=>med[p.n]?`<a data-f="${med[p.n]}">${p.n}</a>`:p.n).join(", ")}</div>`:""}</div>`;
 }
 function dibFinanzas(){
